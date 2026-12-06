@@ -1,0 +1,10 @@
+# Hasil build
+CheatSheet.app/
+*.dmg
+*.zip
+
+# macOS
+.DS_Store
+
+# Screenshot mentah (resolusi penuh); yang dipakai README adalah versi yang sudah dipotong
+screenshots/Screenshot *.png
