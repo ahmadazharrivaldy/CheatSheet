@@ -8,3 +8,6 @@ CheatSheet.app/
 
 # Screenshot mentah (resolusi penuh); yang dipakai README adalah versi yang sudah dipotong
 screenshots/Screenshot *.png
+
+# Script pembuat ikon (hanya disimpan lokal)
+Resources/make_icon.swift
