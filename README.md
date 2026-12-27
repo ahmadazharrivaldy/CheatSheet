@@ -1,4 +1,8 @@
-# CheatSheet
+<p align="center">
+  <img src="Resources/logo.png" alt="CheatSheet logo" width="160">
+</p>
+
+<h1 align="center">CheatSheet</h1>
 
 A macOS menu bar app for storing and copying command cheatsheets quickly. Press the global hotkey, type a few letters, hit ⏎, and the command is on your clipboard.
 
@@ -30,17 +34,17 @@ A macOS menu bar app for storing and copying command cheatsheets quickly. Press 
 git clone https://github.com/ahmadazharrivaldy/CheatSheet.git
 cd CheatSheet
 ./build.sh
-open CheatSheet.app
+open CheatSheet.dmg
 ```
 
-To use it every day, move `CheatSheet.app` to your Applications folder. The "Open at login" option is most reliable when the app lives there.
+The build produces `CheatSheet.dmg`. Open it and drag **CheatSheet** to **Applications**. The "Open at login" option is most reliable when the app lives there. You can also download the DMG from [Releases](https://github.com/ahmadazharrivaldy/CheatSheet/releases) instead of building it.
 
 ### macOS security warning
 
-The app is signed **ad-hoc** (no Apple Developer account), so macOS may block it the first time you open it, especially if it was downloaded rather than built locally. Right-click `CheatSheet.app` and choose **Open**, or run:
+The app is signed **ad-hoc** (no Apple Developer account), so macOS may block it the first time you open it, especially if it was downloaded rather than built locally. On macOS 15, open **System Settings → Privacy & Security** and click **Open Anyway**. On macOS 14, right-click the app and choose **Open**. You can also run:
 
 ```bash
-xattr -cr CheatSheet.app
+xattr -cr /Applications/CheatSheet.app
 ```
 
 ## Shortcuts
@@ -111,7 +115,7 @@ Files from older versions (a single `command` per cheatsheet) can still be read 
 ```
 Sources/        Swift code (SwiftUI + AppKit), no external dependencies
 Info.plist      app metadata
-build.sh        compiles, bundles the .app, ad-hoc signs it
+build.sh        compiles, ad-hoc signs, packages CheatSheet.dmg
 screenshots/    images used in this README
 ```
 
