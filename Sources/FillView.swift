@@ -72,7 +72,7 @@ struct FillView: View {
                             }
                             .buttonStyle(.plain)
                             .font(.caption)
-                            .foregroundStyle(Color.accentColor)
+                            .foregroundStyle(Color.theme)
                             if showPreview { CodeBlock(code: result, lang: req.lang) }
                         }
                         .padding(16)
@@ -128,7 +128,7 @@ struct FillView: View {
         let active = focus == f.name
         return VStack(alignment: .leading, spacing: 5) {
             Text(f.name).font(.system(size: 11, weight: .medium, design: .monospaced))
-                .foregroundStyle(active ? Color.accentColor : .secondary)
+                .foregroundStyle(active ? Color.theme : .secondary)
             if let h = req.hints[f.name], !h.isEmpty {
                 Text(h)
                     .font(.system(size: 11))
@@ -176,8 +176,8 @@ struct FillView: View {
                 Text(s.value).font(.system(size: 11, design: .monospaced))
             }
             .padding(.horizontal, 8).padding(.vertical, 3)
-            .background(Capsule().fill(selected ? Color.accentColor.opacity(0.35) : Color.secondary.opacity(0.16)))
-            .overlay(Capsule().stroke(selected ? Color.accentColor : Color.clear, lineWidth: 1))
+            .background(Capsule().fill(selected ? Color.theme.opacity(0.35) : Color.secondary.opacity(0.16)))
+            .overlay(Capsule().stroke(selected ? Color.theme : Color.clear, lineWidth: 1))
             .opacity(dim ? 0.35 : 1)
         }
         .buttonStyle(.plain)

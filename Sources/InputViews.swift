@@ -95,7 +95,7 @@ struct CategoryTagField: View {
                             .buttonStyle(.plain)
                         }
                         .padding(.horizontal, 8).padding(.vertical, 4)
-                        .background(Capsule().fill(Color.accentColor.opacity(0.2)))
+                        .background(Capsule().fill(Color.theme.opacity(0.2)))
                     }
                 }
             }

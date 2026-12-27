@@ -101,7 +101,7 @@ struct EditorView: View {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(name)
                             .font(.system(size: 12, weight: .medium, design: .monospaced))
-                            .foregroundStyle(Color.accentColor)
+                            .foregroundStyle(Color.theme)
                             .frame(width: 140, alignment: .leading)
                             .lineLimit(1)
                             .truncationMode(.middle)

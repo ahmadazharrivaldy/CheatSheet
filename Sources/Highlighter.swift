@@ -163,14 +163,14 @@ enum Highlighter {
     static func color(_ t: Tok) -> Color? {
         switch t {
         case .plain: return nil
-        case .comment: return Color(nsColor: .systemGray)
-        case .string: return Color(nsColor: .systemGreen)
-        case .keyword: return Color(nsColor: .systemPink)
-        case .number: return Color(nsColor: .systemOrange)
-        case .builtin: return Color(nsColor: .systemTeal)
-        case .variable: return Color(nsColor: .systemPurple)
-        case .key: return Color(nsColor: .systemBlue)
-        case .flag: return Color(nsColor: .systemYellow)
+        case .comment: return .adaptive(light: 0x6A737D, dark: .systemGray)
+        case .string: return .adaptive(light: 0x1A7F37, dark: .systemGreen)
+        case .keyword: return .adaptive(light: 0xBF1D67, dark: .systemPink)
+        case .number: return .adaptive(light: 0x953800, dark: .systemOrange)
+        case .builtin: return .adaptive(light: 0x0F6E7C, dark: .systemTeal)
+        case .variable: return .adaptive(light: 0x8250DF, dark: .systemPurple)
+        case .key: return .adaptive(light: 0x0550AE, dark: .systemBlue)
+        case .flag: return .adaptive(light: 0x8A5A00, dark: .systemYellow)
         }
     }
 

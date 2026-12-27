@@ -50,6 +50,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             .sink { code, mods in HotKeyCenter.shared.register(keyCode: code, modifiers: mods) }
             .store(in: &bag)
 
+        settings.$appearance
+            .receive(on: DispatchQueue.main)
+            .sink { NSApp.appearance = $0.nsAppearance }
+            .store(in: &bag)
+
         settings.$hideMenuIcon
             .receive(on: DispatchQueue.main)
             .sink { [weak self] hide in self?.statusItem.isVisible = !hide }

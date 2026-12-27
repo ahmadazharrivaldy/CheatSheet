@@ -33,9 +33,10 @@ struct SettingsView: View {
                     suggestSection
                     hotkeySection
                     generalSection
+                    appearanceSection
                     languageSection
                     if let i = info {
-                        Text(i).font(.system(size: 12)).foregroundStyle(Color.accentColor)
+                        Text(i).font(.system(size: 12)).foregroundStyle(Color.theme)
                     }
                 }
                 .padding(16)
@@ -127,6 +128,36 @@ struct SettingsView: View {
                 Button(t("clear_recent")) {
                     PlaceholderMemory.clearRecent()
                     info = t("recent_cleared")
+                }
+            }
+            .padding(6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    var appearanceSection: some View {
+        GroupBox(label: Text(t("sec_appearance")).font(.subheadline.bold())) {
+            VStack(alignment: .leading, spacing: 10) {
+                Picker(t("sec_appearance"), selection: $settings.appearance) {
+                    ForEach(Appearance.allCases) { Text(t("appearance_\($0.rawValue)")).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                HStack(spacing: 10) {
+                    Text(t("accent"))
+                    Spacer()
+                    ForEach(Accent.allCases) { a in
+                        Button { settings.accent = a } label: {
+                            Circle()
+                                .fill(a.color)
+                                .frame(width: 18, height: 18)
+                                .padding(3)
+                                .overlay(Circle().stroke(settings.accent == a ? a.color : Color.clear, lineWidth: 2))
+                        }
+                        .buttonStyle(.plain)
+                        .help(t("accent_\(a.rawValue)"))
+                        .accessibilityLabel(t("accent_\(a.rawValue)"))
+                    }
                 }
             }
             .padding(6)

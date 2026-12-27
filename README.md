@@ -14,6 +14,7 @@ A macOS menu bar app for storing and copying command cheatsheets quickly. Press 
 - **Fast search** across titles, descriptions, labels and command text, with matches highlighted. Type `#label` to filter by category, e.g. `#kube pod`.
 - **Two-column layout**: a compact list on the left, details and full code on the right. In a narrow panel, the details open inside the selected row instead.
 - **Multiple commands per cheatsheet**, each with its own label and language.
+- **Themes**: follow the system, light or dark mode, with a choice of accent color (blue by default).
 - **Syntax highlighting**: bash, yaml, python, json, sql, javascript, dockerfile, toml.
 - **Placeholders** inside commands, filled in through a form when you copy (see below).
 - **Categories / labels** per cheatsheet, with filter chips above the list.

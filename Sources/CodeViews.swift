@@ -44,8 +44,8 @@ enum Mark {
         for lit in Placeholders.literals(code) {
             var start = s.startIndex
             while start < s.endIndex, let r = s[start...].range(of: lit) {
-                s[r].foregroundColor = .accentColor
-                s[r].backgroundColor = Color.accentColor.opacity(0.15)
+                s[r].foregroundColor = .theme
+                s[r].backgroundColor = Color.theme.opacity(0.15)
                 start = r.upperBound
             }
         }
@@ -128,7 +128,7 @@ struct CodeBlock: View {
                 }
                 .buttonStyle(.plain)
                 .font(.system(size: 11, weight: .medium))
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(Color.theme)
             }
         }
     }

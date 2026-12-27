@@ -83,6 +83,7 @@ struct ContentView: View {
         }
         .frame(minWidth: 560, minHeight: 420)
         .background(.regularMaterial)
+        .tint(settings.accent.color)
         .onChange(of: state.focusTick) { _, _ in
             query = ""
             selected = 0
@@ -178,7 +179,7 @@ struct ContentView: View {
                     Text(msg)
                         .font(.system(size: 12, weight: .medium))
                         .padding(.horizontal, 12).padding(.vertical, 6)
-                        .background(Capsule().fill(Color.accentColor))
+                        .background(Capsule().fill(Color.theme))
                         .foregroundStyle(.white)
                         .transition(.opacity)
                 }
@@ -213,7 +214,7 @@ struct ContentView: View {
                 }
             Button { state.pinned.toggle() } label: {
                 Image(systemName: state.pinned ? "pin.fill" : "pin")
-                    .foregroundStyle(state.pinned ? Color.accentColor : .secondary)
+                    .foregroundStyle(state.pinned ? Color.theme : .secondary)
             }
             .buttonStyle(.plain)
             .help(state.pinned ? t("pin_on") : t("pin_off"))
@@ -377,7 +378,7 @@ struct ContentView: View {
         .padding(.horizontal, 10).padding(.vertical, 7)
         .background(
             RoundedRectangle(cornerRadius: 8)
-                .fill(isSelected ? Color.accentColor.opacity(0.22)
+                .fill(isSelected ? Color.theme.opacity(0.22)
                       : hovered == note.id ? Color.secondary.opacity(0.08) : Color.clear)
         )
         .contentShape(Rectangle())
@@ -438,7 +439,7 @@ struct ContentView: View {
                                     .font(.system(size: 11, weight: .medium))
                                     .padding(.horizontal, 8).padding(.vertical, 3)
                                     .background(Capsule().fill(selectedCategory == c
-                                                               ? Color.accentColor.opacity(0.35)
+                                                               ? Color.theme.opacity(0.35)
                                                                : Color.secondary.opacity(0.18)))
                             }
                             .buttonStyle(.plain)
@@ -491,7 +492,7 @@ struct ContentView: View {
                     if multi {
                         Text("⌘\(i + 1)")
                             .font(.system(size: 10, weight: .semibold, design: .monospaced))
-                            .foregroundStyle(active ? Color.accentColor : .secondary)
+                            .foregroundStyle(active ? Color.theme : .secondary)
                     }
                     if !cmd.label.isEmpty {
                         Text(Mark.text(cmd.label, words)).font(.system(size: 12, weight: .medium))
@@ -502,7 +503,7 @@ struct ContentView: View {
             }
             CodeBlock(code: cmd.code, lang: cmd.lang, marks: words)
                 .overlay(RoundedRectangle(cornerRadius: 6)
-                    .stroke(active ? Color.accentColor : Color.clear, lineWidth: 1.5))
+                    .stroke(active ? Color.theme : Color.clear, lineWidth: 1.5))
         }
         .contentShape(Rectangle())
         .onTapGesture(count: 2) { copyNote(note, index: i) }
@@ -541,12 +542,12 @@ struct ContentView: View {
                 }
                 .buttonStyle(.plain)
                 .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(Color.theme)
             } else if cats.count > 10 {
                 Button(t("less")) { visibleCategories = 10 }
                     .buttonStyle(.plain)
                     .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(Color.theme)
             }
         }
         .padding(.bottom, 8)
@@ -561,8 +562,8 @@ struct ContentView: View {
             }
             .font(.system(size: 12, weight: .medium))
             .padding(.horizontal, 10).padding(.vertical, 4)
-            .background(Capsule().fill(active ? Color.accentColor.opacity(0.35) : Color.secondary.opacity(0.18)))
-            .overlay(Capsule().stroke(active ? Color.accentColor : Color.clear, lineWidth: 1))
+            .background(Capsule().fill(active ? Color.theme.opacity(0.35) : Color.secondary.opacity(0.18)))
+            .overlay(Capsule().stroke(active ? Color.theme : Color.clear, lineWidth: 1))
         }
         .buttonStyle(.plain)
     }

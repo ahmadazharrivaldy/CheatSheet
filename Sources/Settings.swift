@@ -15,6 +15,9 @@ final class Settings: ObservableObject {
     @Published var language: Lang { didSet { d.set(language.rawValue, forKey: "language") } }
     @Published var placeholderRules: String { didSet { d.set(placeholderRules, forKey: "placeholderRules") } }
 
+    @Published var appearance: Appearance { didSet { d.set(appearance.rawValue, forKey: "appearance") } }
+    @Published var accent: Accent { didSet { d.set(accent.rawValue, forKey: "accent") } }
+
     init() {
         hotkeyCode = d.object(forKey: "hotkeyCode") as? Int ?? kVK_Space
         hotkeyMods = d.object(forKey: "hotkeyMods") as? Int ?? (controlKey | optionKey)
@@ -23,6 +26,8 @@ final class Settings: ObservableObject {
         hideMenuIcon = d.object(forKey: "hideMenuIcon") as? Bool ?? false
         language = Lang(rawValue: d.string(forKey: "language") ?? "") ?? .en
         placeholderRules = d.string(forKey: "placeholderRules") ?? "namespace = default, kube-system"
+        appearance = Appearance(rawValue: d.string(forKey: "appearance") ?? "") ?? .system
+        accent = Accent(rawValue: d.string(forKey: "accent") ?? "") ?? .blue
     }
 
     func resetHotkey() {
